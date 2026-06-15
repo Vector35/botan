@@ -14,10 +14,16 @@ BOTAN_FUTURE_INTERNAL_HEADER(blowfish.h)
 
 namespace Botan {
 
+// Define at build time to raise the cap above Blowfish's 56-byte spec maximum, up to 72
+// bytes -- the largest key the algorithm naturally accepts, though that is outside the spec.
+#ifndef BOTAN_BLOWFISH_MAX_KEYLEN
+#define BOTAN_BLOWFISH_MAX_KEYLEN 56
+#endif
+
 /**
 * Blowfish
 */
-class BOTAN_PUBLIC_API(2,0) Blowfish final : public Block_Cipher_Fixed_Params<8, 1, 56>
+class BOTAN_PUBLIC_API(2,0) Blowfish final : public Block_Cipher_Fixed_Params<8, 1, BOTAN_BLOWFISH_MAX_KEYLEN>
    {
    public:
       void encrypt_n(const uint8_t in[], uint8_t out[], size_t blocks) const override;

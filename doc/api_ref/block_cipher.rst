@@ -195,6 +195,11 @@ bcrypt) for password hashing.
 
 Available if ``BOTAN_HAS_BLOWFISH`` is defined.
 
+The maximum accepted key length defaults to 56 bytes, the Blowfish specification's
+maximum. Defining ``BOTAN_BLOWFISH_MAX_KEYLEN`` at build time raises this cap as high as
+72 bytes -- the largest key the algorithm naturally accepts, though keys above 56 bytes
+are outside the specification.
+
 CAST-128
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
